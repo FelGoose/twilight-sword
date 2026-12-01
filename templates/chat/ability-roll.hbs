@@ -1,10 +1,10 @@
 <div class="twilight-sword ability-roll {{rollOutcome}}">
   <header class="ability-roll-header">
     <span class="ability">{{abilityLabel}}</span>
-    {{#if (or advantageLabel encumbered)}}
+    {{#if (or advantageLabel sources.length)}}
     <div class="roll-tags">
       {{#if advantageLabel}}<span class="roll-mode">{{advantageLabel}}</span>{{/if}}
-      {{#if encumbered}}<span class="roll-mode">{{localize "TS.Inventory.encumbered"}}</span>{{/if}}
+      {{#each sources}}<span class="roll-mode">{{this}}</span>{{/each}}
     </div>
     {{/if}}
   </header>

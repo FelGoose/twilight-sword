@@ -6,6 +6,38 @@ import { systemPath } from "../constants.mjs";
  */
 export default class TSActor extends foundry.documents.Actor {
   /**
+   * Sets a condition, including re-enabling a marker disabled in the Effects tab.
+   * @param {string} conditionId    The registered status ID.
+   * @param {boolean} active    The requested status.
+   */
+  async setConditionActive(conditionId, active) {
+    if (active && !this.statuses.has(conditionId)) {
+      // Core's forced-active toggle leaves an existing disabled effect disabled.
+      const disabled = this.effects.find((effect) =>
+        effect.disabled && (effect.statuses.size === 1) && effect.statuses.has(conditionId),
+      );
+      if (disabled) {
+        await disabled.update({ disabled: false });
+        return;
+      }
+    }
+    await this.toggleStatusEffect(conditionId, { active });
+  }
+
+  /**
+   * Lists the automatic sources of Disadvantage for an ability roll.
+   * @param {string} key    The ability key.
+   * @returns {string[]}    Localized names for the dialog and chat card.
+   */
+  getAbilityDisadvantageSources(key) {
+    const sources = [];
+    if (this.system.encumbered) sources.push(game.i18n.localize("TS.Inventory.encumbered"));
+    const wound = CONFIG.TS.conditions.wound;
+    if (this.statuses.has("wound") && wound.disadvantageAbilities.includes(key)) sources.push(wound.label);
+    return sources;
+  }
+
+  /**
    * Rolls an ability check and posts the result to chat. The rules for roll modes and critical values are
    * defined in `config.mjs`. Encumbered champions roll with disadvantage.
    *
@@ -19,8 +51,8 @@ export default class TSActor extends foundry.documents.Actor {
   async rollAbility(key, { advantage = false, disadvantage = false, modifier = 0 } = {}) {
     const { abilityRoll, rollModes } = CONFIG.TS;
 
-    const { encumbered } = this.system;
-    const advantageMode = getAdvantageMode({ advantage, disadvantage: disadvantage || encumbered });
+    const sources = this.getAbilityDisadvantageSources(key);
+    const advantageMode = getAdvantageMode({ advantage, disadvantage: disadvantage || (sources.length > 0) });
     const clampedModifier = Math.clamp(modifier, -abilityRoll.maxModifier, abilityRoll.maxModifier);
     const abilityValue = this.system.abilities[key].value;
     const target = abilityValue + clampedModifier;
@@ -32,7 +64,7 @@ export default class TSActor extends foundry.documents.Actor {
     await this.#postAbilityRoll(roll, {
       rollOutcome,
       target,
-      encumbered,
+      sources,
       abilityLabel: CONFIG.TS.abilities[key].label,
       outcomeLabel: game.i18n.localize(`TS.Roll.Outcome.${rollOutcome}`),
       advantageLabel: rollModes[advantageMode].label ?? null,

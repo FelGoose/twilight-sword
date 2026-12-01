@@ -60,7 +60,12 @@
     <div class="condition-grid">
       {{#each conditions}}
       <label class="condition" style="--condition-color: {{color}}">
+        {{#if usesActiveEffect}}
+        <input type="checkbox" data-action="toggleCondition" data-condition="{{key}}"
+          {{checked active}} {{disabled (not @root.editable)}}>
+        {{else}}
         <input type="checkbox" name="system.conditions.{{key}}" {{checked active}}>
+        {{/if}}
         <span class="condition-icon">
           <i class="{{icon}}"></i>
         </span>

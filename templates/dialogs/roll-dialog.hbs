@@ -16,9 +16,9 @@
 <div class="form-group">
   <label for="ts-roll-disadvantage">{{localize "TS.Roll.disadvantage"}}</label>
   <div class="form-fields">
-    <input type="checkbox" id="ts-roll-disadvantage" name="disadvantage" {{#if encumbered}}checked disabled{{/if}}>
+    <input type="checkbox" id="ts-roll-disadvantage" name="disadvantage" {{#if sources.length}}checked disabled{{/if}}>
   </div>
-  {{#if encumbered}}
-  <p class="hint">{{localize "TS.Inventory.encumberedHint"}}</p>
-  {{/if}}
+  {{#each sources}}
+  <p class="hint">{{this}}</p>
+  {{/each}}
 </div>

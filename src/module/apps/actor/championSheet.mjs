@@ -19,6 +19,7 @@ export class TSChampionSheet extends TSActorSheet {
     actions: {
       rollAbility: this.#rollAbility,
       toggleEquipped: this.#toggleEquipped,
+      toggleCondition: this.#toggleCondition,
     },
   };
 
@@ -64,7 +65,8 @@ export class TSChampionSheet extends TSActorSheet {
         label: condition.label,
         icon: condition.icon,
         color: condition.color,
-        active: this.actor.system.conditions[key],
+        usesActiveEffect: condition.usesActiveEffect,
+        active: condition.usesActiveEffect ? this.actor.statuses.has(key) : this.actor.system.conditions[key],
       }));
       context.carried = this.actor.items
         .filter((item) => item.takesSlots)
@@ -227,7 +229,7 @@ export class TSChampionSheet extends TSActorSheet {
       systemPath("templates/dialogs/roll-dialog.hbs"),
       {
         maxModifier: CONFIG.TS.abilityRoll.maxModifier,
-        encumbered: this.actor.system.encumbered,
+        sources: this.actor.getAbilityDisadvantageSources(key),
       },
     );
     const result = await foundry.applications.api.DialogV2.input({
@@ -237,6 +239,17 @@ export class TSChampionSheet extends TSActorSheet {
 
     if (!result) return;
     await this.actor.rollAbility(key, result);
+  }
+
+  /**
+   * Sets a condition to the state requested by its checkbox.
+   * @this TSChampionSheet
+   * @param {PointerEvent} event       The checkbox click.
+   * @param {HTMLInputElement} target  The condition checkbox.
+   * @protected
+   */
+  static async #toggleCondition(event, target) {
+    if (this.isEditable) await this.actor.setConditionActive(target.dataset.condition, target.checked);
   }
 
   /**
