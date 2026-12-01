@@ -66,6 +66,7 @@ TS.conditions = {
     icon: "fa-solid fa-circle-question",
     color: "#2F5FB3",
     img: "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+    disadvantageAbilities: ["kno", "ste"],
   },
   wound: {
     label: "TS.Condition.wound",
@@ -74,7 +75,12 @@ TS.conditions = {
     img: "icons/tools/medical/bandage-rough.webp",
     disadvantageAbilities: ["str", "agl"],
   },
-  fear: { label: "TS.Condition.fear", icon: "fa-solid fa-ghost", color: "#6A3FA0" },
+  fear: {
+    label: "TS.Condition.fear",
+    icon: "fa-solid fa-ghost",
+    color: "#6A3FA0",
+    disadvantageAbilities: ["wil", "cha"],
+  },
   freeze: { label: "TS.Condition.freeze", icon: "fa-solid fa-snowflake", color: "#2B7FA6", statusId: "frozen" },
   blind: { label: "TS.Condition.blind", icon: "fa-solid fa-eye-slash", color: "#3C8A3C" },
   silence: { label: "TS.Condition.silence", icon: "fa-solid fa-volume-xmark", color: "#B8457A" },

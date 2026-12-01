@@ -32,14 +32,17 @@ export default class TSActor extends foundry.documents.Actor {
   getAbilityDisadvantageSources(key) {
     const sources = [];
     if (this.system.encumbered) sources.push(game.i18n.localize("TS.Inventory.encumbered"));
-    const wound = CONFIG.TS.conditions.wound;
-    if (this.statuses.has("wound") && wound.disadvantageAbilities.includes(key)) sources.push(wound.label);
+    for (const [conditionKey, condition] of Object.entries(CONFIG.TS.conditions)) {
+      if (condition.disadvantageAbilities?.includes(key) && this.statuses.has(condition.statusId ?? conditionKey)) {
+        sources.push(condition.label);
+      }
+    }
     return sources;
   }
 
   /**
    * Rolls an ability check and posts the result to chat. The rules for roll modes and critical values are
-   * defined in `config.mjs`. Encumbered champions roll with disadvantage.
+   * defined in `config.mjs`. Encumbrance and active conditions can impose disadvantage.
    *
    * @param {string} key                       The key of the ability, such as "str".
    * @param {object} [options]                 Options for the roll.
