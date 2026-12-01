@@ -29,9 +29,6 @@
         "boon": {
           "label": "Boon"
         },
-        "conditions": {
-          "label": "Conditions"
-        },
         "zin": {
           "label": "Zin",
           "green": {

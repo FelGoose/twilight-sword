@@ -51,13 +51,6 @@ export default class ChampionModel extends foundry.abstract.TypeDataModel {
         }),
       }),
       boon: new foundry.data.fields.BooleanField(),
-      conditions: new foundry.data.fields.SchemaField(
-        Object.fromEntries(
-          Object.keys(TS.conditions)
-            .filter((key) => !TS.conditions[key].usesActiveEffect)
-            .map((key) => [key, new foundry.data.fields.BooleanField()]),
-        ),
-      ),
       zin: new foundry.data.fields.SchemaField({
         green: new foundry.data.fields.NumberField({
           required: true,

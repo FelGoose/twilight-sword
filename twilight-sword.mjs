@@ -8,12 +8,20 @@ import { localizeHelper } from "./src/module/helpers/utils.mjs";
 Hooks.once("init", () => {
   CONFIG.TS = TS;
 
-  CONFIG.statusEffects.wound = {
-    id: "wound",
-    name: TS.conditions.wound.label,
-    img: "icons/tools/medical/bandage-rough.webp",
-    hud: { actorTypes: ["champion"] },
-  };
+  for (const [key, condition] of Object.entries(TS.conditions)) {
+    const id = condition.statusId ?? key;
+    const status = CONFIG.statusEffects[id];
+    if (status) {
+      status.name = condition.label;
+    } else {
+      CONFIG.statusEffects[id] = {
+        id,
+        name: condition.label,
+        img: condition.img,
+        hud: { actorTypes: ["champion"] },
+      };
+    }
+  }
 
   // Assign document classes
   for (const docCls of Object.values(documents)) {

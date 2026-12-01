@@ -60,14 +60,16 @@ export class TSChampionSheet extends TSActorSheet {
         label: CONFIG.TS.abilities[key].label,
         value: ability.value,
       }));
-      context.conditions = Object.entries(CONFIG.TS.conditions).map(([key, condition]) => ({
-        key: key,
-        label: condition.label,
-        icon: condition.icon,
-        color: condition.color,
-        usesActiveEffect: condition.usesActiveEffect,
-        active: condition.usesActiveEffect ? this.actor.statuses.has(key) : this.actor.system.conditions[key],
-      }));
+      context.conditions = Object.entries(CONFIG.TS.conditions).map(([key, condition]) => {
+        const statusId = condition.statusId ?? key;
+        return {
+          statusId,
+          label: condition.label,
+          icon: condition.icon,
+          color: condition.color,
+          active: this.actor.statuses.has(statusId),
+        };
+      });
       context.carried = this.actor.items
         .filter((item) => item.takesSlots)
         .map((item) => ({
