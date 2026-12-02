@@ -5,6 +5,17 @@ import TS from "../../config.mjs";
  * Data model for weapons and shields.
  */
 export default class WeaponModel extends CarriedModel {
+  /**
+   * Finds the ability for a normal or thrown weapon check.
+   * @param {boolean} [thrown]   Whether the player chose to throw the weapon.
+   * @returns {string} The ability key.
+   */
+  getRollAbility(thrown = false) {
+    const mode = thrown && this.feats.has("thrown") ? "thrown" : this.kind;
+    const { ability, finesse } = TS.weaponRollAbilities[mode];
+    return finesse && this.feats.has("finesse") ? finesse : ability;
+  }
+
   /** @inheritdoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TS.Weapon"];
 

@@ -125,6 +125,13 @@ TS.weaponKinds = {
   shield: { label: "TS.Weapon.Kinds.shield" },
 };
 
+TS.weaponRollAbilities = {
+  melee: { ability: "str", finesse: "agl" },
+  ranged: { ability: "per" },
+  shield: { ability: "str" },
+  thrown: { ability: "str", finesse: "agl" },
+};
+
 TS.ranges = {
   close: { label: "TS.Weapon.Ranges.close" },
   near: { label: "TS.Weapon.Ranges.near" },

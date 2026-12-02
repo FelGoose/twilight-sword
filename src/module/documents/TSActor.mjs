@@ -49,9 +49,11 @@ export default class TSActor extends foundry.documents.Actor {
    * @param {boolean} [options.advantage]      Whether the roll has advantage.
    * @param {boolean} [options.disadvantage]   Whether the roll has disadvantage.
    * @param {number} [options.modifier]        A modifier to the target number, limited to the maximum in config.
+   * @param {string} [options.weaponName]      The weapon to name in chat.
+   * @param {boolean} [options.thrown]         Whether to mark this as a thrown weapon check.
    * @returns {Promise<object>} The evaluated roll, the die rolled, the target number and the outcome key.
    */
-  async rollAbility(key, { advantage = false, disadvantage = false, modifier = 0 } = {}) {
+  async rollAbility(key, { advantage = false, disadvantage = false, modifier = 0, weaponName, thrown = false } = {}) {
     const { abilityRoll, rollModes } = CONFIG.TS;
 
     const sources = this.getAbilityDisadvantageSources(key);
@@ -66,6 +68,8 @@ export default class TSActor extends foundry.documents.Actor {
 
     await this.#postAbilityRoll(roll, {
       rollOutcome,
+      weaponName,
+      thrown,
       target,
       sources,
       abilityLabel: CONFIG.TS.abilities[key].label,

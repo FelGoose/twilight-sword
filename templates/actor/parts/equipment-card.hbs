@@ -24,7 +24,11 @@
     </button>
     {{/if}}
   </div>
+  {{#if (and isWeapon @root.editable)}}
+  <button type="button" class="equipment-name weapon-name" data-action="rollWeapon">{{label}}</button>
+  {{else}}
   <span class="equipment-name">{{label}}</span>
+  {{/if}}
   <span class="equipment-pointer" aria-hidden="true"></span>
   {{#if isWeapon}}
   <dl class="equipment-stats">

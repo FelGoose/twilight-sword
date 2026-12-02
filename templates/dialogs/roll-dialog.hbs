@@ -1,3 +1,15 @@
+{{#if weaponAbility}}
+<p class="weapon-ability" aria-live="polite">{{weaponAbility}}</p>
+{{/if}}
+{{#if canThrow}}
+<div class="form-group">
+  <label for="ts-roll-thrown">{{localize "TS.Roll.throwWeapon"}}</label>
+  <div class="form-fields">
+    <input type="checkbox" id="ts-roll-thrown" name="thrown">
+  </div>
+</div>
+{{/if}}
+
 <div class="form-group">
   <label for="ts-roll-modifier">{{localize "TS.Roll.modifier"}}</label>
   <div class="form-fields">
@@ -19,6 +31,6 @@
     <input type="checkbox" id="ts-roll-disadvantage" name="disadvantage" {{#if sources.length}}checked disabled{{/if}}>
   </div>
   {{#each sources}}
-  <p class="hint">{{this}}</p>
+  <p class="hint disadvantage-source">{{this}}</p>
   {{/each}}
 </div>

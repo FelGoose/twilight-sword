@@ -47,7 +47,11 @@
       <span class="item-icon">
         <img src="{{img}}" alt="{{label}}">
       </span>
+      {{#if (and isWeapon @root.editable)}}
+      <button type="button" class="item-name weapon-name" data-action="rollWeapon">{{label}}</button>
+      {{else}}
       <span class="item-name">{{label}}</span>
+      {{/if}}
       {{#if quantity}}
       <span class="item-quantity" title="{{localize "TS.Item.FIELDS.quantity.label"}}">{{quantity}}</span>
       {{/if}}

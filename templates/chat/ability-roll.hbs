@@ -1,8 +1,10 @@
 <div class="twilight-sword ability-roll {{rollOutcome}}">
   <header class="ability-roll-header">
+    {{#if weaponName}}<strong>{{weaponName}}</strong>{{/if}}
     <span class="ability">{{abilityLabel}}</span>
-    {{#if (or advantageLabel sources.length)}}
+    {{#if (or thrown advantageLabel sources.length)}}
     <div class="roll-tags">
+      {{#if thrown}}<span class="roll-mode">{{localize "TS.Weapon.Feats.thrown"}}</span>{{/if}}
       {{#if advantageLabel}}<span class="roll-mode">{{advantageLabel}}</span>{{/if}}
       {{#each sources}}<span class="roll-mode">{{this}}</span>{{/each}}
     </div>

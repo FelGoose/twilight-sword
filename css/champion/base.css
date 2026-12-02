@@ -58,6 +58,7 @@
   .field input,
   .zin-shape-box input,
   .item-control,
+  .weapon-name,
   .identity-item-name,
   .add-item {
     height: auto;
@@ -69,6 +70,22 @@
   /* Content only: the header buttons carry their Font Awesome icon classes on the button itself. */
   .window-content :is(input, button) {
     font-family: inherit;
+  }
+
+  button.weapon-name {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    line-height: inherit;
+
+    &:is(:hover, :focus-visible) {
+      text-decoration: underline;
+    }
+
+    &.item-name {
+      color: inherit;
+      text-align: left;
+    }
   }
 
   nav.tabs {

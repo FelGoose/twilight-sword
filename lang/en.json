@@ -216,6 +216,8 @@
     "Roll": {
       "rolled": "Rolled",
       "rollAbility": "Roll {ability}",
+      "rollWeapon": "Roll {weapon}",
+      "throwWeapon": "Throw this weapon",
       "target": "Target",
       "modifier": "Modifier",
       "advantage": "Advantage",

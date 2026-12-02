@@ -18,6 +18,7 @@ export class TSChampionSheet extends TSActorSheet {
     },
     actions: {
       rollAbility: this.#rollAbility,
+      rollWeapon: this.#rollWeapon,
       toggleEquipped: this.#toggleEquipped,
       toggleCondition: this.#toggleCondition,
     },
@@ -78,6 +79,7 @@ export class TSChampionSheet extends TSActorSheet {
           label: item.name,
           quantity: item.quantityLabel,
           slotsUsed: item.system.slotsUsed,
+          isWeapon: item.type === "weapon",
           slotPips: this.#slotPips(item),
         }));
       context.ingredients = this.actor.items
@@ -226,21 +228,77 @@ export class TSChampionSheet extends TSActorSheet {
    * @protected
    */
   static async #rollAbility(event, target) {
-    const key = target.dataset.ability;
+    await this.#openRollDialog(target.dataset.ability);
+  }
+
+  /** Opens a weapon check from the clicked inventory row or equipment card. */
+  static async #rollWeapon(event, target) {
+    const weapon = this._getEmbeddedDocument(target);
+    if (this.isEditable && (weapon?.type === "weapon")) {
+      await this.#openRollDialog(weapon.system.getRollAbility(), weapon);
+    }
+  }
+
+  /**
+   * Prompts for the options shared by ability and weapon checks.
+   * @param {string} key    The initial ability key.
+   * @param {TSItem} [weapon]    The weapon used for a weapon check.
+   */
+  async #openRollDialog(key, weapon) {
+    const abilityLabel = CONFIG.TS.abilities[key].label;
+    const canThrow = weapon?.system.feats.has("thrown");
     const html = await foundry.applications.handlebars.renderTemplate(
       systemPath("templates/dialogs/roll-dialog.hbs"),
       {
         maxModifier: CONFIG.TS.abilityRoll.maxModifier,
+        weaponAbility: weapon && abilityLabel,
+        canThrow,
         sources: this.actor.getAbilityDisadvantageSources(key),
       },
     );
     const result = await foundry.applications.api.DialogV2.input({
-      window: { title: game.i18n.format("TS.Roll.rollAbility", { ability: CONFIG.TS.abilities[key].label }) },
+      window: {
+        title: weapon ? game.i18n.format("TS.Roll.rollWeapon", { weapon: weapon.name }) :
+          game.i18n.format("TS.Roll.rollAbility", { ability: abilityLabel }),
+      },
       content: html,
+      render: canThrow ? (event, dialog) => this.#activateThrowOption(dialog, weapon) : undefined,
     });
 
     if (!result) return;
+    if (weapon) {
+      result.weaponName = weapon.name;
+      result.thrown = Boolean(result.thrown && weapon.system.feats.has("thrown"));
+      key = weapon.system.getRollAbility(result.thrown);
+    }
     await this.actor.rollAbility(key, result);
+  }
+
+  /**
+   * Updates the ability and forced Disadvantage while preserving the player's manual selection.
+   * @param {DialogV2} dialog    The rendered roll dialog.
+   * @param {TSItem} weapon    The weapon being rolled.
+   */
+  #activateThrowOption(dialog, weapon) {
+    const thrown = dialog.element.querySelector("[name=thrown]");
+    const disadvantage = thrown.form.elements.disadvantage;
+    let manualDisadvantage = false;
+    thrown.addEventListener("change", () => {
+      const key = weapon.system.getRollAbility(thrown.checked);
+      const sources = this.actor.getAbilityDisadvantageSources(key);
+      if (!disadvantage.disabled) manualDisadvantage = disadvantage.checked;
+      disadvantage.disabled = sources.length > 0;
+      disadvantage.checked = disadvantage.disabled || manualDisadvantage;
+      dialog.element.querySelector(".weapon-ability").textContent = CONFIG.TS.abilities[key].label;
+      dialog.element.querySelectorAll(".disadvantage-source").forEach((hint) => hint.remove());
+      const group = disadvantage.closest(".form-group");
+      for (const source of sources) {
+        const hint = document.createElement("p");
+        hint.className = "hint disadvantage-source";
+        hint.textContent = source;
+        group.append(hint);
+      }
+    });
   }
 
   /**
