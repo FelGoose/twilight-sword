@@ -201,6 +201,24 @@
         "cost": { "label": "Cost", "hint": "Price in Zin." }
       }
     },
+    "Spell": {
+      "FIELDS": {
+        "description": { "label": "Description" },
+        "castingAbility": { "label": "Casting ability" },
+        "range": { "label": "Range" },
+        "duration": { "label": "Duration" },
+        "rounds": { "label": "Number of rounds", "hint": "Enter a number or dice formula, such as 2d4." },
+        "damage": { "label": "Damage formula", "hint": "Leave blank if the spell deals no damage." },
+        "expended": { "label": "Expended" }
+      },
+      "noRoll": "No roll",
+      "self": "Self",
+      "Durations": {
+        "instant": "Instant",
+        "rounds": "Rounds",
+        "untilTimePasses": "Until time passes"
+      }
+    },
     "Feat": {
       "FIELDS": {
         "description": { "label": "Description" },
@@ -278,7 +296,8 @@
       "armor": "Armor",
       "way": "Way",
       "kin": "Kin",
-      "feat": "Feat"
+      "feat": "Feat",
+      "spell": "Spell"
     }
   }
 }

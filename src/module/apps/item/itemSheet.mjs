@@ -123,6 +123,10 @@ export class TSItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheet
     const fieldSets = [];
     // TODO: Find a clever way to handle enrichment
     for (const field of Object.values(systemFields ?? {})) {
+      if (doc.type === "spell") {
+        if ((field.name === "rounds") && (doc.system.duration !== "rounds")) continue;
+        if ((field.name === "expended") && (doc.actor?.type !== "champion")) continue;
+      }
       const path = `system.${field.name}`;
       if (field instanceof foundry.data.fields.SchemaField) {
         const fieldset = { fieldset: true, legend: field.label, fields: [] };

@@ -60,7 +60,8 @@
       "armor": {},
       "way": {},
       "kin": {},
-      "feat": { "htmlFields": ["description"] }
+      "feat": { "htmlFields": ["description"] },
+      "spell": { "htmlFields": ["description"] }
     }
   },
   "flags": {

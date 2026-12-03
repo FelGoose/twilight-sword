@@ -138,6 +138,14 @@ TS.ranges = {
   far: { label: "TS.Weapon.Ranges.far" },
 };
 
+TS.spellAbilities = { none: { label: "TS.Spell.noRoll" }, ...TS.abilities };
+TS.spellRanges = { self: { label: "TS.Spell.self" }, ...TS.ranges };
+TS.spellDurations = {
+  instant: { label: "TS.Spell.Durations.instant" },
+  rounds: { label: "TS.Spell.Durations.rounds" },
+  untilTimePasses: { label: "TS.Spell.Durations.untilTimePasses" },
+};
+
 TS.weaponFeats = {
   accurate: { label: "TS.Weapon.Feats.accurate" },
   arcane: { label: "TS.Weapon.Feats.arcane" },

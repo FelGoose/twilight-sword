@@ -77,6 +77,10 @@ export default class TSItem extends foundry.documents.Item {
     if (this.parent && this.system.equipped) {
       this.updateSource({ "system.equipped": false });
     }
+    // Learning a spell gives the champion a ready copy, even when its source was expended.
+    if ((this.type === "spell") && (this.actor?.type === "champion") && this.system.expended) {
+      this.updateSource({ "system.expended": false });
+    }
     return allowed;
   }
 
