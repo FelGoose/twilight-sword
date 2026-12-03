@@ -59,7 +59,8 @@
       "weapon": {},
       "armor": {},
       "way": {},
-      "kin": {}
+      "kin": {},
+      "feat": { "htmlFields": ["description"] }
     }
   },
   "flags": {

@@ -1,5 +1,6 @@
 import ArmorModel from "./armor.mjs";
 import CarriedModel from "./carried.mjs";
+import FeatModel from "./feat.mjs";
 import IngredientModel from "./ingredient.mjs";
 import ItemModel from "./item.mjs";
 import KinModel from "./kin.mjs";
@@ -13,6 +14,7 @@ const config = {
   armor: ArmorModel,
   way: WayModel,
   kin: KinModel,
+  feat: FeatModel,
 };
 
-export { ArmorModel, CarriedModel, IngredientModel, KinModel, ItemModel, WayModel, WeaponModel, config };
+export { ArmorModel, CarriedModel, FeatModel, IngredientModel, KinModel, ItemModel, WayModel, WeaponModel, config };

@@ -201,6 +201,12 @@
         "cost": { "label": "Cost", "hint": "Price in Zin." }
       }
     },
+    "Feat": {
+      "FIELDS": {
+        "description": { "label": "Description" },
+        "resourceCost": { "label": "Resource cost", "hint": "For example, 2 Stamina. Leave blank if the feat has no cost." }
+      }
+    },
     "Way": {
       "FIELDS": {
         "description": { "label": "Description" },
@@ -271,7 +277,8 @@
       "weapon": "Weapon",
       "armor": "Armor",
       "way": "Way",
-      "kin": "Kin"
+      "kin": "Kin",
+      "feat": "Feat"
     }
   }
 }
