@@ -103,6 +103,12 @@
       "Stats": {
         "max": "Max"
       },
+      "FeatsAndSpells": {
+        "feats": "Feats",
+        "spells": "Spells",
+        "addFeat": "Add feat",
+        "addSpell": "Add spell"
+      },
       "Identity": {
         "name": "Name",
         "way": "Way",
@@ -212,6 +218,7 @@
         "expended": { "label": "Expended" }
       },
       "noRoll": "No roll",
+      "roundDuration": "{rounds} Rounds",
       "self": "Self",
       "Durations": {
         "instant": "Instant",

@@ -1,0 +1,57 @@
+.application.sheet.twilight-sword.champion .panel-feats {
+  .feat-spell-group + .feat-spell-group {
+    margin-top: 22px;
+  }
+
+  .field-label {
+    margin: 0 0 4px;
+  }
+
+  .feat-spell-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--ts-panel-border);
+  }
+
+  .feat-spell-row > details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .feat-spell-row > details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    cursor: pointer;
+
+    strong {
+      flex: 1;
+    }
+  }
+
+  details[open] > summary > .fa-chevron-down {
+    transform: rotate(180deg);
+  }
+
+  .spell-summary {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr 1.5fr;
+    gap: 8px;
+    color: var(--ts-label);
+  }
+
+  .feat-spell-description {
+    margin-top: 6px;
+  }
+
+  .add-item {
+    width: 100%;
+    border: 1px dashed var(--ts-outline);
+    color: var(--ts-accent);
+  }
+}

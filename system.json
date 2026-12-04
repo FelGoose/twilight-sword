@@ -27,6 +27,7 @@
     "css/champion/identity.css",
     "css/champion/equipment.css",
     "css/champion/inventory.css",
+    "css/champion/feats.css",
     "css/chat.css"
   ],
   "languages": [

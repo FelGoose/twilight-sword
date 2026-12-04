@@ -97,6 +97,12 @@ export class TSChampionSheet extends TSActorSheet {
       }));
       context.ways = this.#prepareIdentityItems("way");
       context.kin = this.#prepareIdentityItems("kin");
+      context.featSpellGroups = await Promise.all(["feat", "spell"].map(async (type) => ({
+        type,
+        heading: `TS.Champion.FeatsAndSpells.${type}s`,
+        addLabel: type === "feat" ? "TS.Champion.FeatsAndSpells.addFeat" : "TS.Champion.FeatsAndSpells.addSpell",
+        entries: await Promise.all(this.actor.itemTypes[type].map((item) => this.#prepareFeatSpellRow(item))),
+      })));
       context.equipped = this.#prepareEquipmentRow();
       context.heavyLabel = CONFIG.TS.weaponFeats.heavy.label;
       const { equipment } = this.actor.system;
@@ -115,6 +121,36 @@ export class TSChampionSheet extends TSActorSheet {
    */
   async _getFields() {
     return [];
+  }
+
+  /**
+   * Builds a panel row for one owned feat or spell.
+   * @param {TSItem} item The owned item.
+   * @returns {Promise<object>} The row and its enriched description.
+   */
+  async #prepareFeatSpellRow(item) {
+    const { system } = item;
+    const row = {
+      id: item.id,
+      name: item.name,
+      img: item.img,
+      description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.description, {
+        relativeTo: item,
+        secrets: item.isOwner,
+      }),
+    };
+    if (item.type === "feat") return { ...row, resourceCost: system.resourceCost };
+    const { castingAbility, range, duration, rounds, damage, expended } = system;
+    const config = CONFIG.TS;
+    return {
+      ...row,
+      ability: castingAbility === "none" ? config.spellAbilities.none.label : castingAbility.toUpperCase(),
+      abilityLabel: config.spellAbilities[castingAbility].label,
+      range: config.spellRanges[range].label,
+      duration: duration === "rounds" ? game.i18n.format("TS.Spell.roundDuration", { rounds }) : config.spellDurations[duration].label,
+      damage,
+      expended,
+    };
   }
 
   /**
@@ -231,7 +267,12 @@ export class TSChampionSheet extends TSActorSheet {
     await this.#openRollDialog(target.dataset.ability);
   }
 
-  /** Opens a weapon check from the clicked inventory row or equipment card. */
+  /**
+   * Opens a weapon check from the clicked inventory row or equipment card.
+   * @this TSChampionSheet
+   * @param {PointerEvent} event The originating click event.
+   * @param {HTMLElement} target The weapon control that was clicked.
+   */
   static async #rollWeapon(event, target) {
     const weapon = this._getEmbeddedDocument(target);
     if (this.isEditable && (weapon?.type === "weapon")) {

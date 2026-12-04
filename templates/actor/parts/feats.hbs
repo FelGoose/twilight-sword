@@ -1,3 +1,60 @@
 <section class="ts-panel panel-feats">
   <h2>{{localize "TS.Champion.Panels.feats"}}</h2>
+  {{#each featSpellGroups}}
+  <section class="feat-spell-group">
+    <h3 class="field-label">{{localize heading}}</h3>
+    <ul class="item-list">
+      {{#each entries}}
+      <li class="feat-spell-row" data-item-id="{{id}}" data-document-class="Item">
+        <details data-sync="feat-spell-{{id}}">
+          <summary>
+            <span class="item-icon">
+              <img src="{{img}}" alt="">
+            </span>
+            <strong>{{name}}</strong>
+            {{#if expended}}
+            <small>{{localize "TS.Spell.FIELDS.expended.label"}}</small>
+            {{/if}}
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            {{#if ability}}
+            <span class="spell-summary">
+              <span title="{{abilityLabel}}">{{ability}}</span>
+              <span title="{{localize 'TS.Spell.FIELDS.range.label'}}">{{range}}</span>
+              <span title="{{localize 'TS.Spell.FIELDS.duration.label'}}">{{duration}}</span>
+            </span>
+            {{/if}}
+          </summary>
+          <div class="feat-spell-description">
+            {{{description}}}
+            {{#if resourceCost}}
+            <p>
+              <strong>{{localize "TS.Feat.FIELDS.resourceCost.label"}}</strong> {{resourceCost}}
+            </p>
+            {{/if}}
+            {{#if damage}}
+            <p>
+              <strong>{{localize "TS.Spell.FIELDS.damage.label"}}</strong> {{damage}}
+            </p>
+            {{/if}}
+          </div>
+        </details>
+        {{#if @root.editable}}
+        <button type="button" class="item-control" data-action="viewDoc" title="{{localize 'DOCUMENT.Update' type=(localize 'DOCUMENT.Item')}}">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        <button type="button" class="item-control" data-action="deleteDoc" title="{{localize 'DOCUMENT.Delete' type=(localize 'DOCUMENT.Item')}}">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{#if @root.editable}}
+    <button type="button" class="add-item" data-action="createDoc" data-document-class="Item" data-type="{{type}}">
+      <i class="fa-solid fa-plus"></i>
+      {{localize addLabel}}
+    </button>
+    {{/if}}
+  </section>
+  {{/each}}
 </section>
